@@ -9,7 +9,7 @@ Add MCP servers to your AI apps without hand-editing config files.
 
 ## Quick start
 
-**Browser app:** download [app/MCP-Dock.html](app/MCP-Dock.html) and open it in your browser. Nothing to install.
+**Browser app:** open **[zachthasan-pixel.github.io/mcp-dock](https://zachthasan-pixel.github.io/mcp-dock/)**. Nothing to install, and nothing you paste leaves your browser. You can also download [app/MCP-Dock.html](app/MCP-Dock.html) and open it offline.
 
 **Helper:** see [app/helper/README.md](app/helper/README.md#install-once). After a one-time install, ask Claude Code to "add the Microsoft Learn MCP server to my apps".
 
