@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src data:; font-src data:; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; connect-src __CONNECT__">
+<title>MCP Dock · Server setup</title>
+<meta name="description" content="Pick an MCP server, choose your AI app, and get the right configuration and installation steps.">
+<link rel="icon" href="data:image/svg+xml;base64,__ICON__">
+<style>__CSS__</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#catalog" aria-label="MCP Dock home"><span class="brandIcon">__MARK__</span>MCP Dock</a>
+<nav aria-label="Workspace">
+<a href="#catalog" id="catalogNav"><i data-i="LayoutGrid"></i>Catalog</a>
+<a href="#saved" id="savedNav"><i data-i="Bookmark"></i>Saved <span id="saveCount"></span></a>
+<a href="#tools" id="toolsNav"><i data-i="FileCode2"></i>Config tools</a>
+</nav>
+<div class="headButtons"><button class="bare" id="help" aria-label="Quick guide" title="Quick guide"><i data-i="CircleHelp"></i><span>Quick guide</span></button><span class="rule"></span><button class="icon" id="theme" aria-label="Switch to dark mode"><i data-i="Moon"></i></button></div>
+</div></header>
+<main class="wrap">
+<section id="browse">
+<div class="intro">
+<div><h1 id="pageTitle">Server catalog</h1><p id="introText">Choose an MCP server to set it up in your AI app.</p></div>
+<button class="btn solid customBtn"><i data-i="Plus"></i>Custom server</button>
+</div>
+<div class="workspace">
+<section class="library" aria-label="MCP servers">
+<div class="controls">
+<label class="search"><i data-i="Search"></i><input id="search" type="search" placeholder="Search servers…" aria-label="Search servers" autocomplete="off"><kbd>/</kbd></label>
+<div class="filterwrap"><i data-i="SlidersHorizontal"></i><select id="filter" aria-label="Filter servers"><option value="all">All servers</option><optgroup label="Connection and sign-in"><option value="http">Remote</option><option value="stdio">Local</option><option value="none">No sign-in</option></optgroup><optgroup id="categories" label="Category"></optgroup></select><i data-i="ChevronDown"></i></div>
+<div class="views"><button class="icon" id="gridView" aria-pressed="true" aria-label="Grid view" title="Grid view"><i data-i="LayoutGrid"></i></button><button class="icon" id="listView" aria-pressed="false" aria-label="List view" title="List view"><i data-i="List"></i></button></div>
+</div>
+<div id="results" class="sr" aria-live="polite"></div>
+<div id="cards" class="cards"></div>
+</section>
+<div class="scrim" hidden></div>
+<aside id="setup" aria-label="Server setup" tabindex="-1"></aside>
+</div>
+</section>
+<section id="tools" hidden>
+<div class="intro"><div><h1>Config tools</h1><p>Check a configuration or combine servers into one file.</p></div><button class="btn customBtn"><i data-i="Plus"></i>Custom server</button></div>
+<div class="toolsGrid">
+<div>
+<section class="panel tool">
+<label for="target">AI app</label><div class="selectBox"><select id="target"></select><i data-i="ChevronDown"></i></div>
+<div id="targetNote" hidden></div>
+<div class="line fileHead"><label for="paste">Existing configuration <span class="muted">(optional)</span></label><button id="openFile" class="textBtn"><i data-i="FolderOpen"></i>Open file</button></div>
+<p class="hint">Use a copy with all secrets removed. Your file stays in this tab. After you build, copy the “New entries only” block into your original file.</p>
+<input type="file" id="upload" hidden accept=".toml,.json,.jsonc,application/json">
+<textarea id="paste" rows="7" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="200001"></textarea>
+<div class="line"><button class="btn" id="validate"><i data-i="CheckCheck"></i>Check configuration</button><button class="bare" id="clearFile">Clear input</button></div>
+<div id="validMsg" role="status"></div>
+</section>
+<section class="panel tool"><div class="line"><h2>Add servers</h2><button class="textBtn" id="deselect">Deselect all</button></div><p class="hint" id="toolTip"></p>
+<div id="choices"></div>
+<div id="folderTool" hidden><label for="toolPath">Absolute folder path</label><input id="toolPath" autocomplete="off" placeholder="/Users/you/MCP-Demo" spellcheck="false"></div>
+<button class="btn solid wide" id="combine"><i data-i="FilePlus2"></i>Build configuration</button>
+</section>
+</div>
+<div class="panel tool" id="review"><div class="line"><h2>Output</h2><button id="clearOutput" class="icon" aria-label="Clear output"><i data-i="Trash2"></i></button></div>
+<div id="output" aria-live="polite"></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap"><span><i data-i="ShieldCheck"></i>Configurations stay in your browser</span><div><button class="bare" id="offline"><i data-i="Download"></i>Offline app</button><a class="bare" id="sourceZip" href="MCP-Dock.zip" download><i data-i="CodeXml"></i>Source ZIP</a><button class="bare" id="about">About &amp; licenses</button></div></footer>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>__SCRIPT__</script>
+</body></html>

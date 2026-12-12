@@ -1,0 +1,35 @@
+MCP Dock 1.1  |  Private test release
+
+1. Extract the whole ZIP.
+2. Open the app folder and double-click MCP-Dock.html. It opens in your
+   browser. You do not need to install anything to open the app.
+3. Pick your AI app on the start screen, then set up Microsoft Learn, and
+   review the destination and permissions before proceeding.
+
+Protect your existing settings
+Keep a backup of the original configuration. Never replace a working file
+with a redacted copy. Any credentials you removed will still be missing.
+For an existing setup, copy only the new server entries into your original
+file, on your own device. Never paste passwords or API keys into MCP Dock.
+
+New: the MCP Dock helper. Add it to Claude Code once, then just ask
+"add the DeepWiki server to my apps". See app/helper/README.md.
+
+Version 1.1 fixes all 15 findings from the 12 December 2026 review. See app/CHANGES.md.
+
+
+Where to find everything
+  app/MCP-Dock.html          Ready-to-open browser app
+  app/README.md              Guide for version 1.1
+  app/CHANGES.md             What changed in 1.1, finding by finding
+  app/REVIEW-1.1.md          Code review and editorial audit of 1.1
+  app/source/                Source, assets, licenses, tests and build files
+  app/helper/                Helper: ask your AI app to add servers for you
+  audit/MCP-Dock-Audit.pdf   Editorial audit and Alibaba-assisted code review
+  audit/findings.csv         Findings, suggested fixes and retest steps
+  audit/README.txt           Guide to the evidence and reproduction scripts
+
+The app and audit folders are already unpacked for the reproduction steps.
+The checksums in the audit report refer to the original app-only release.
+
+License: MIT (see LICENSE). Third-party notices: THIRD_PARTY_NOTICES.md.

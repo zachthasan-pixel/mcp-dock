@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Browser app
+        working-directory: app/source
+        run: |
+          npm ci
+          npm run build
+          npm test
+      - name: Ready-to-open copy is current
+        working-directory: app/source
+        run: cmp dist/index.html ../MCP-Dock.html
+      - name: Helper
+        working-directory: app/helper
+        run: |
+          npm ci
+          npm test

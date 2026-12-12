@@ -1,0 +1,62 @@
+[
+  [
+    "Microsoft",
+    "VS Code MCP configuration reference",
+    "Configuration destinations and editor-managed compatibility",
+    "https://code.visualstudio.com/docs/agents/reference/mcp-configuration"
+  ],
+  [
+    "OpenAI",
+    "Connecting custom MCP servers in ChatGPT",
+    "Create and install a plugin, then select it in a new chat",
+    "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+  ],
+  [
+    "Anthropic",
+    "Custom connectors using remote MCP",
+    "Individual connections, steps 3–5",
+    "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+  ],
+  [
+    "Anthropic",
+    "Claude Code MCP documentation",
+    "Authenticate with remote MCP servers",
+    "https://code.claude.com/docs/en/mcp"
+  ],
+  [
+    "OpenAI",
+    "Model Context Protocol in Codex",
+    "Streamable HTTP servers and environment variable fields",
+    "https://developers.openai.com/codex/mcp"
+  ],
+  [
+    "W3C",
+    "WCAG 2.2 · Success Criterion 4.1.2",
+    "Name, Role, Value",
+    "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+  ],
+  [
+    "Python",
+    "Interpreter command-line options",
+    "The -O optimization flag and assert statements",
+    "https://docs.python.org/3/using/cmdline.html"
+  ],
+  [
+    "W3C",
+    "WCAG 2.2 · Success Criterion 1.4.11",
+    "Non-text Contrast, user interface components",
+    "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+  ],
+  [
+    "MDN",
+    "Origin header",
+    "Cross-origin browser requests",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin"
+  ],
+  [
+    "Alibaba",
+    "Open Code Review",
+    "Delegation mode, file selection and rule resolution",
+    "https://github.com/alibaba/open-code-review/blob/v1.14.9/skills/open-code-review-delegate/SKILL.md"
+  ]
+]

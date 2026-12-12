@@ -1,0 +1,507 @@
+{
+  "observations": [
+    {
+      "id": "D01",
+      "label": "Redacted input plus Notion",
+      "actual": {
+        "servers": [
+          "notes",
+          "notion"
+        ],
+        "authorization": ""
+      },
+      "expected": "Preserve the redaction. Warn users to transfer only new entries to the original."
+    },
+    {
+      "id": "D03",
+      "label": "Complete copied document inserted as an entry",
+      "actual": "Rejected: Each server needs exactly one URL or local command.",
+      "expected": "Reject nested wrappers and explain the distinction in the UI."
+    },
+    {
+      "id": "D05",
+      "label": "VS Code output map",
+      "actual": [
+        "servers"
+      ],
+      "expected": "Label this as editor-managed workspace output."
+    },
+    {
+      "id": "D07",
+      "label": "Valid indirect header",
+      "actual": "Rejected: A credential may be present. Use variable references in a redacted copy.",
+      "expected": "Accept"
+    },
+    {
+      "id": "D07",
+      "label": "Invalid numeric variable name",
+      "actual": [
+        "notes"
+      ],
+      "expected": "Reject"
+    },
+    {
+      "id": "D07",
+      "label": "Invalid date as a header table",
+      "actual": [
+        "notes"
+      ],
+      "expected": "Reject"
+    },
+    {
+      "id": "D07",
+      "label": "Control, valid variable name",
+      "actual": [
+        "notes"
+      ],
+      "expected": "Accept"
+    },
+    {
+      "id": "D08",
+      "label": "Harmless name",
+      "actual": "Rejected: Use a short unique ID with letters, digits, dashes or underscores.",
+      "expected": "Accept"
+    },
+    {
+      "id": "D08",
+      "label": "Individual file, cursor",
+      "actual": "/Users/demo/task-management",
+      "expected": "Accept"
+    },
+    {
+      "id": "D08",
+      "label": "Batch build, cursor",
+      "actual": "Rejected: Remove possible secrets from this file, including comments.",
+      "expected": "Accept"
+    },
+    {
+      "id": "D08",
+      "label": "Individual file, vscode",
+      "actual": "/Users/demo/task-management",
+      "expected": "Accept"
+    },
+    {
+      "id": "D08",
+      "label": "Batch build, vscode",
+      "actual": "Rejected: Remove possible secrets from this file, including comments.",
+      "expected": "Accept"
+    },
+    {
+      "id": "D08",
+      "label": "Individual file, code",
+      "actual": "/Users/demo/task-management",
+      "expected": "Accept"
+    },
+    {
+      "id": "D08",
+      "label": "Batch build, code",
+      "actual": "Rejected: Remove possible secrets from this file, including comments.",
+      "expected": "Accept"
+    },
+    {
+      "id": "D08",
+      "label": "Individual file, claude",
+      "actual": "/Users/demo/task-management",
+      "expected": "Accept"
+    },
+    {
+      "id": "D08",
+      "label": "Batch build, claude",
+      "actual": "Rejected: Remove possible secrets from this file, including comments.",
+      "expected": "Accept"
+    },
+    {
+      "id": "D08",
+      "label": "Individual file, codex",
+      "actual": "/Users/demo/task-management",
+      "expected": "Accept"
+    },
+    {
+      "id": "D08",
+      "label": "Batch build, codex",
+      "actual": "Rejected: Remove possible secrets from this file, including comments.",
+      "expected": "Accept"
+    },
+    {
+      "id": "D09",
+      "label": "Malformed host, no network request",
+      "actual": "https://docs..org/mcp",
+      "expected": "Reject"
+    },
+    {
+      "id": "D09",
+      "label": "Boolean transport",
+      "actual": [
+        "notes"
+      ],
+      "expected": "Reject"
+    }
+  ],
+  "summary": {
+    "file": 50,
+    "URL": 18,
+    "blocked": 4
+  },
+  "matrix": [
+    {
+      "client": "vscode",
+      "server": "microsoft-learn",
+      "outcome": "file"
+    },
+    {
+      "client": "vscode",
+      "server": "github",
+      "outcome": "file"
+    },
+    {
+      "client": "vscode",
+      "server": "notion",
+      "outcome": "file"
+    },
+    {
+      "client": "vscode",
+      "server": "figma",
+      "outcome": "file"
+    },
+    {
+      "client": "vscode",
+      "server": "context7",
+      "outcome": "file"
+    },
+    {
+      "client": "vscode",
+      "server": "cloudflare",
+      "outcome": "file"
+    },
+    {
+      "client": "vscode",
+      "server": "linear",
+      "outcome": "file"
+    },
+    {
+      "client": "vscode",
+      "server": "deepwiki",
+      "outcome": "file"
+    },
+    {
+      "client": "vscode",
+      "server": "stripe",
+      "outcome": "file"
+    },
+    {
+      "client": "vscode",
+      "server": "sentry",
+      "outcome": "file"
+    },
+    {
+      "client": "vscode",
+      "server": "filesystem",
+      "outcome": "file"
+    },
+    {
+      "client": "vscode",
+      "server": "time",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "microsoft-learn",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "github",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "notion",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "figma",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "context7",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "cloudflare",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "linear",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "deepwiki",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "stripe",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "sentry",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "filesystem",
+      "outcome": "file"
+    },
+    {
+      "client": "cursor",
+      "server": "time",
+      "outcome": "file"
+    },
+    {
+      "client": "chatgpt",
+      "server": "microsoft-learn",
+      "outcome": "URL"
+    },
+    {
+      "client": "chatgpt",
+      "server": "github",
+      "outcome": "blocked"
+    },
+    {
+      "client": "chatgpt",
+      "server": "notion",
+      "outcome": "URL"
+    },
+    {
+      "client": "chatgpt",
+      "server": "figma",
+      "outcome": "URL"
+    },
+    {
+      "client": "chatgpt",
+      "server": "context7",
+      "outcome": "URL"
+    },
+    {
+      "client": "chatgpt",
+      "server": "cloudflare",
+      "outcome": "URL"
+    },
+    {
+      "client": "chatgpt",
+      "server": "linear",
+      "outcome": "URL"
+    },
+    {
+      "client": "chatgpt",
+      "server": "deepwiki",
+      "outcome": "URL"
+    },
+    {
+      "client": "chatgpt",
+      "server": "stripe",
+      "outcome": "URL"
+    },
+    {
+      "client": "chatgpt",
+      "server": "sentry",
+      "outcome": "URL"
+    },
+    {
+      "client": "chatgpt",
+      "server": "filesystem",
+      "outcome": "blocked"
+    },
+    {
+      "client": "chatgpt",
+      "server": "time",
+      "outcome": "blocked"
+    },
+    {
+      "client": "claude",
+      "server": "microsoft-learn",
+      "outcome": "URL"
+    },
+    {
+      "client": "claude",
+      "server": "github",
+      "outcome": "blocked"
+    },
+    {
+      "client": "claude",
+      "server": "notion",
+      "outcome": "URL"
+    },
+    {
+      "client": "claude",
+      "server": "figma",
+      "outcome": "URL"
+    },
+    {
+      "client": "claude",
+      "server": "context7",
+      "outcome": "URL"
+    },
+    {
+      "client": "claude",
+      "server": "cloudflare",
+      "outcome": "URL"
+    },
+    {
+      "client": "claude",
+      "server": "linear",
+      "outcome": "URL"
+    },
+    {
+      "client": "claude",
+      "server": "deepwiki",
+      "outcome": "URL"
+    },
+    {
+      "client": "claude",
+      "server": "stripe",
+      "outcome": "URL"
+    },
+    {
+      "client": "claude",
+      "server": "sentry",
+      "outcome": "URL"
+    },
+    {
+      "client": "claude",
+      "server": "filesystem",
+      "outcome": "file"
+    },
+    {
+      "client": "claude",
+      "server": "time",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "microsoft-learn",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "github",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "notion",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "figma",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "context7",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "cloudflare",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "linear",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "deepwiki",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "stripe",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "sentry",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "filesystem",
+      "outcome": "file"
+    },
+    {
+      "client": "code",
+      "server": "time",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "microsoft-learn",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "github",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "notion",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "figma",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "context7",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "cloudflare",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "linear",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "deepwiki",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "stripe",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "sentry",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "filesystem",
+      "outcome": "file"
+    },
+    {
+      "client": "codex",
+      "server": "time",
+      "outcome": "file"
+    }
+  ]
+}

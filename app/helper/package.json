@@ -1,0 +1,32 @@
+{
+  "name": "mcp-dock-helper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local MCP server that adds MCP servers to your AI apps when you ask.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zachthasan-pixel/mcp-dock.git",
+    "directory": "app/helper"
+  },
+  "homepage": "https://github.com/zachthasan-pixel/mcp-dock#readme",
+  "type": "module",
+  "bin": {
+    "mcp-dock-helper": "src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sync": "node scripts/sync.js",
+    "test": "node --test tests/*.test.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/server": "2.5.0",
+    "jsonc-parser": "3.3.1",
+    "smol-toml": "1.9.1",
+    "zod": "4.6.7"
+  }
+}

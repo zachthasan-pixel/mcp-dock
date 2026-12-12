@@ -1,0 +1,22 @@
+name: Report a problem
+description: Something in MCP Dock did not work as expected
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw instead. Never paste a token or key.
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Browser app, Helper]
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Which AI app were you setting up?
+      placeholder: e.g. Claude Code, Cursor

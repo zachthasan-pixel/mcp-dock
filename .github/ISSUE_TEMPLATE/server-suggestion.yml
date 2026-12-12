@@ -1,0 +1,31 @@
+name: Suggest an MCP server
+description: Ask for a server to be added to the MCP Dock catalog
+labels: [catalog]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Server name
+      placeholder: e.g. DeepWiki
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: Official address or package
+      description: The HTTPS MCP address, or the npm/PyPI package for a local server.
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Link to the provider's own setup page
+    validations:
+      required: true
+  - type: dropdown
+    id: signin
+    attributes:
+      label: How does it sign in?
+      options: [No sign-in, Browser sign-in (OAuth), Token or API key, Not sure]
+    validations:
+      required: true

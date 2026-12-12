@@ -1,0 +1,260 @@
+{
+  "schema_version": "1",
+  "mode": "commit",
+  "repository": "mcp-dock",
+  "commit": "df0a034ddb91a7d5ee379426370fc00cfa2590fe",
+  "background": "Update Site source",
+  "total_files": 37,
+  "reviewable_count": 15,
+  "excluded_count": 22,
+  "total_insertions": 4523,
+  "total_deletions": 0,
+  "reviewable_files": [
+    {
+      "path": ".gitignore",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0
+    },
+    {
+      "path": ".openai/hosting.json",
+      "status": "added",
+      "insertions": 6,
+      "deletions": 0
+    },
+    {
+      "path": "assets/cf-LICENSE",
+      "status": "added",
+      "insertions": 22,
+      "deletions": 0
+    },
+    {
+      "path": "assets/devicon-LICENSE",
+      "status": "added",
+      "insertions": 20,
+      "deletions": 0
+    },
+    {
+      "path": "assets/lobe-LICENSE",
+      "status": "added",
+      "insertions": 21,
+      "deletions": 0
+    },
+    {
+      "path": "build.js",
+      "status": "added",
+      "insertions": 31,
+      "deletions": 0
+    },
+    {
+      "path": "package.json",
+      "status": "added",
+      "insertions": 9,
+      "deletions": 0
+    },
+    {
+      "path": "release.py",
+      "status": "added",
+      "insertions": 25,
+      "deletions": 0
+    },
+    {
+      "path": "src/engine.js",
+      "status": "added",
+      "insertions": 168,
+      "deletions": 0
+    },
+    {
+      "path": "src/index.html",
+      "status": "added",
+      "insertions": 72,
+      "deletions": 0
+    },
+    {
+      "path": "src/main.js",
+      "status": "added",
+      "insertions": 369,
+      "deletions": 0
+    },
+    {
+      "path": "src/probe.js",
+      "status": "added",
+      "insertions": 151,
+      "deletions": 0
+    },
+    {
+      "path": "src/recipes.js",
+      "status": "added",
+      "insertions": 94,
+      "deletions": 0
+    },
+    {
+      "path": "src/style.css",
+      "status": "added",
+      "insertions": 260,
+      "deletions": 0
+    },
+    {
+      "path": "src/ui.js",
+      "status": "added",
+      "insertions": 72,
+      "deletions": 0
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": "README.md",
+      "status": "added",
+      "insertions": 34,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/claude-color.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/claudecode-color.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/cloudflare-color.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/codex-color.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/cursor.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/figma-color.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/github.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/linear.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/logo.svg",
+      "status": "added",
+      "insertions": 6,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/microsoft-color.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/notion.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/openai.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/sentry.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/simple-LICENSE.md",
+      "status": "added",
+      "insertions": 30,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/stripe.svg",
+      "status": "added",
+      "insertions": 1,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "assets/vscode.svg",
+      "status": "added",
+      "insertions": 2,
+      "deletions": 0,
+      "exclude_reason": "unsupported_ext"
+    },
+    {
+      "path": "dist/MCP-Dock.zip",
+      "status": "binary",
+      "insertions": 0,
+      "deletions": 0,
+      "exclude_reason": "binary"
+    },
+    {
+      "path": "dist/index.html",
+      "status": "added",
+      "insertions": 2050,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "package-lock.json",
+      "status": "added",
+      "insertions": 692,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "tests/engine.test.js",
+      "status": "added",
+      "insertions": 239,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    },
+    {
+      "path": "tests/probe.test.js",
+      "status": "added",
+      "insertions": 135,
+      "deletions": 0,
+      "exclude_reason": "default_path"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "clean": {
+    "exit": 0,
+    "printed": "Verified 35 files, 264206 bytes.",
+    "archive_created": true,
+    "sha256": "c670afb64e7161bf3689cdbc8bb87ad9d87638c2606ef41b42f07fa5263a5cba",
+    "file_count": 35,
+    "zip_integrity": true
+  },
+  "invalid_normal": {
+    "exit": 1,
+    "printed": "",
+    "archive_created": false
+  },
+  "invalid_optimized": {
+    "exit": 0,
+    "printed": "Verified 35 files, 63854 bytes.",
+    "archive_created": true,
+    "sha256": "b538d0278072354b5aa6f853ea12c82580c61799f1a7131dc1aa4e781fbb32cb",
+    "file_count": 35,
+    "zip_integrity": true
+  }
+}
