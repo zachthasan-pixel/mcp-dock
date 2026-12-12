@@ -6,7 +6,7 @@
 - **New entries only** export in Config tools, so you add servers to your original file instead of replacing it.
 
 ## New: MCP Dock helper
-- A local MCP server (`app/helper`) your AI app calls when you ask it to add, check, remove or undo an MCP server. It sets up Claude Code, Codex, Cursor, Claude Desktop and VS Code, shows a plan before any change, backs up files, checks the connection and never handles tokens. 18 tests, reviewed with Alibaba Open Code Review rules (1 high and 2 medium issues found and fixed test-first).
+- A local MCP server (`app/helper`) your AI app calls when you ask it to add, check, remove or undo an MCP server. It sets up Claude Code, Codex, Cursor, Claude Desktop and VS Code, shows a plan before any change, backs up files, checks the connection and never handles tokens. 23 tests, reviewed with Alibaba Open Code Review rules (1 high and 2 medium issues found and fixed test-first).
 
 ## All 15 audit findings fixed
 | ID | Fix |

@@ -7,7 +7,7 @@ import {randomUUID} from 'node:crypto';
 import {modify, applyEdits, parse as parseJSONC} from 'jsonc-parser';
 import {parse as readTOML} from 'smol-toml';
 import './shared/recipes.js';
-import {apps, setup, combine, inspect, checkUrl, checkId, checkLocal, quote} from './shared/engine.js';
+import {apps, setup, checkUrl, checkId, checkLocal, quote} from './shared/engine.js';
 
 const ORDER = ['code', 'codex', 'claude', 'cursor', 'vscode', 'chatgpt'];
 const fail = m => { throw new Error(m); };
@@ -29,6 +29,17 @@ export function createHelper({home, run, probe, platform = process.platform}) {
       : join(home, '.config/Code/User/mcp.json'),
   };
   const read = p => (existsSync(p) ? readFileSync(p, 'utf8') : '');
+  // Adds or removes one server entry in a JSON settings file on this computer, keeping comments and every
+  // other setting (only the spacing of the server list may change). Existing secrets are never read out or
+  // changed. New entries are checked by setup(), which refuses secrets. Unreadable files are left alone.
+  function edit(text, key, id, entry) {
+    const errors = [];
+    const doc = text.trim() ? parseJSONC(text, errors, {allowTrailingComma: true}) : {};
+    if (errors.length || doc === null || typeof doc !== 'object' || Array.isArray(doc)) fail('This settings file is not valid JSON, so it could not be read. Fix or move it, then make a new plan.');
+    if (doc[key] !== undefined && (doc[key] === null || typeof doc[key] !== 'object' || Array.isArray(doc[key]))) fail(`“${key}” in this settings file is not a list of servers, so it was left alone. Fix it, then make a new plan.`);
+    const base = text.trim() ? text : '{}\n';
+    return applyEdits(base, modify(base, [key, id], entry, {formattingOptions: {insertSpaces: true, tabSize: 2}}));
+  }
   const has = async program => (await run(program, ['--version'])).code === 0;
 
   function find(query = '') {
@@ -91,7 +102,7 @@ export function createHelper({home, run, probe, platform = process.platform}) {
       if (app === 'codex') return {...at, kind: 'command', program: 'codex', args: ['mcp', 'remove', id], text: `Remove ${s.name} from ~/.codex/config.toml.`};
       const text = read(paths[app]);
       const key = app === 'vscode' ? 'servers' : 'mcpServers';
-      return {...at, kind: 'file', path: paths[app], before: text, after: applyEdits(text, modify(text, [key, id], undefined, {})), text: `Remove ${s.name} from ${paths[app]}.`};
+      return {...at, kind: 'file', path: paths[app], before: text, after: edit(text, key, id, undefined), text: `Remove ${s.name} from ${paths[app]}.`};
     }
     if (exists) return {...at, kind: 'skip', text: `${s.name} is already set up in ${apps[app].name}.`};
     if (app === 'claude' && remote) return {...at, kind: 'manual', text: `Claude Desktop adds remote servers in Customize › Connectors: choose Add, then “Add custom connector”, and paste ${s.url}.`};
@@ -111,7 +122,7 @@ export function createHelper({home, run, probe, platform = process.platform}) {
     if (app === 'vscode') return {...at, kind: 'command', program: 'code', args: ['--add-mcp', JSON.stringify({name: id, ...e})], text: `Add ${s.name} to your VS Code user profile.` + (variable ? ` VS Code asks for the token the first time.` : '')};
     // Cursor and Claude Desktop: merge into the existing file, keeping everything else.
     const before = read(paths[app]);
-    return {...at, kind: 'file', path: paths[app], before, after: combine(before, app, [{s, folder}]), text: `Add ${s.name} to ${paths[app]}, keeping your other servers.` + (variable ? ` Set ${variable} in the environment that starts ${apps[app].name}.` : '')};
+    return {...at, kind: 'file', path: paths[app], before, after: edit(before, 'mcpServers', id, e), text: `Add ${s.name} to ${paths[app]}, keeping your other servers.` + (variable ? ` Set ${variable} in the environment that starts ${apps[app].name}.` : '')};
   }
 
   async function plan(input) {

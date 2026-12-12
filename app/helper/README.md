@@ -39,6 +39,7 @@ For Claude Desktop, add the same command and path under Developer › Edit Confi
 - **Plan first.** `plan_setup` changes nothing. The AI app shows you the plan; `apply_setup` runs it only with that plan's id, once.
 - **Backups and undo.** Files are backed up to ~/.mcp-dock/backups before any change. `undo_last_change` restores them and removes servers the helper added. A history is kept in ~/.mcp-dock/history.json.
 - **Your edits win.** If a file changed after the plan was made, the helper stops and asks for a new plan.
+- **Your other settings stay.** In settings files it adds or removes only its own entry, keeping comments, other servers and any secrets already there. It never reads secrets out, and it refuses to write a new one.
 - **No tokens.** The helper never asks for or handles a token. Servers that need one get a single line you run in your own terminal; it asks for the token without showing it.
 - **Only three programs.** It runs only `claude`, `codex` and `code`, with an argument list and no shell.
 - You still approve each server in your AI app. That check stays with you.
@@ -49,7 +50,7 @@ For Claude Desktop, add the same command and path under Developer › Edit Confi
 
 ## Development
 
-`npm test` runs 18 tests with a fake home folder and fake app commands, including an end-to-end run over MCP. `npm run sync` copies the shared engine and catalog from `../source/src`; a test fails if the copies drift.
+`npm test` runs 23 tests with a fake home folder and fake app commands, including an end-to-end run over MCP. `npm run sync` copies the shared engine and catalog from `../source/src`; a test fails if the copies drift.
 
 ## License
 
