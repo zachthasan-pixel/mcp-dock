@@ -208,3 +208,57 @@ test('ChatGPT steps match the real screens (Plugins › Add › Add custom MCP s
   assert.match(plan.steps[0].text, /Plugins, choose Add, then “Add custom MCP server”/);
   assert.match(plan.steps[0].text, /Connect/);
 });
+
+test('Local settings files that already hold secrets can still get a new server, and the secrets stay untouched', async () => {
+  const {helper, home} = machine();
+  const cfg = join(home, 'Library/Application Support/Claude/claude_desktop_config.json');
+  const original = JSON.stringify({mcpServers: {vault: {command: 'npx', args: ['vault-mcp'], env: {BW_CLIENTSECRET: 'existing-secret-value-123'}}}, preferences: {x: 1}}, null, 2);
+  writeFileSync(cfg, original);
+  const plan = await helper.plan({server: 'time', apps: ['claude']});
+  assert.equal(plan.steps[0].kind, 'file', plan.steps[0].text);
+  assert.doesNotMatch(JSON.stringify(plan), /existing-secret-value-123/, 'the plan never repeats a secret');
+  const r = await helper.apply(plan.id);
+  assert.equal(r.results[0].status, 'done', r.results[0].text);
+  const after = JSON.parse(readFileSync(cfg, 'utf8'));
+  assert.equal(after.mcpServers.vault.env.BW_CLIENTSECRET, 'existing-secret-value-123');
+  assert.equal(after.mcpServers.time.command, 'uvx');
+  assert.deepEqual(after.preferences, {x: 1});
+  assert.doesNotMatch(JSON.stringify(r), /existing-secret-value-123/, 'the result never repeats a secret');
+});
+
+test('Comments and other servers in a Cursor settings file are kept when a server is added', async () => {
+  const {helper, home} = machine();
+  const f = join(home, '.cursor/mcp.json');
+  writeFileSync(f, '{\n  // my servers\n  "mcpServers": {\n    "mine": {"url": "https://example.org/mcp"}\n  }\n}\n');
+  await helper.apply((await helper.plan({server: 'deepwiki', apps: ['cursor']})).id);
+  const text = readFileSync(f, 'utf8');
+  assert.match(text, /\/\/ my servers/);
+  const {parse} = await import('jsonc-parser');
+  assert.deepEqual(parse(text).mcpServers.mine, {url: 'https://example.org/mcp'});
+  assert.match(text, /"deepwiki"/);
+});
+
+test('A broken settings file is never rewritten', async () => {
+  const {helper, home} = machine();
+  const f = join(home, '.cursor/mcp.json');
+  writeFileSync(f, '{"mcpServers": {"mine": ');
+  const plan = await helper.plan({server: 'deepwiki', apps: ['cursor']});
+  assert.equal(plan.steps[0].kind, 'skip');
+  assert.match(plan.steps[0].text, /could not be read|not valid/i);
+  assert.equal(readFileSync(f, 'utf8'), '{"mcpServers": {"mine": ');
+});
+
+test('A new server that carries a secret is still refused', async () => {
+  const {helper} = machine();
+  await assert.rejects(helper.plan({command: 'node', args: ['server.js', '--token=abc123secret'], name: 'leaky', apps: ['claude']}), /secret/i);
+});
+
+test('Review: a settings file whose server list is not an object is left alone', async () => {
+  const {helper, home} = machine();
+  const f = join(home, '.cursor/mcp.json');
+  writeFileSync(f, '{"mcpServers": []}');
+  const plan = await helper.plan({server: 'deepwiki', apps: ['cursor']});
+  assert.equal(plan.steps[0].kind, 'skip');
+  assert.match(plan.steps[0].text, /mcpServers/);
+  assert.equal(readFileSync(f, 'utf8'), '{"mcpServers": []}');
+});
